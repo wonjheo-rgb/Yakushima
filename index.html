@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>야쿠시마 가족여행 일정표 · 2026.07.01–07.05</title>
+<style>
+  :root{
+    --forest:#1f5c3d; --forest-dark:#143d28; --moss:#7aa661; --sea:#1f7a8c;
+    --sea-light:#e6f2f4; --sand:#f4efe4; --ink:#26312b; --muted:#6b7770;
+    --card:#ffffff; --line:#e3e0d5; --warn:#c0532b; --warn-bg:#fbeee6;
+    --gold:#b8860b; --chip:#eef3ec;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",
+    "Malgun Gothic",sans-serif; color:var(--ink); background:var(--sand); line-height:1.6;
+  }
+  a{color:var(--sea); text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header.hero{
+    background:linear-gradient(135deg,var(--forest-dark),var(--forest) 55%,var(--sea));
+    color:#fff; padding:34px 20px 30px; text-align:center;
+  }
+  header.hero h1{margin:0 0 6px; font-size:1.9rem; letter-spacing:-.5px}
+  header.hero .dates{font-size:1.05rem; opacity:.95; margin-bottom:16px}
+  .members{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:6px}
+  .member{
+    background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28);
+    border-radius:999px; padding:6px 14px; font-size:.86rem; backdrop-filter:blur(2px);
+  }
+  .member b{font-weight:700}
+  .member small{opacity:.85}
+
+  .wrap{max-width:920px; margin:0 auto; padding:20px 16px 60px}
+
+  .notice-bar{
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+    margin:18px 0 6px;
+  }
+  .badge{
+    background:var(--chip); color:var(--forest-dark); border:1px solid var(--line);
+    border-radius:999px; padding:5px 12px; font-size:.8rem; font-weight:600;
+  }
+
+  .mapbox{
+    border-radius:14px; overflow:hidden; border:1px solid var(--line);
+    box-shadow:0 3px 10px rgba(0,0,0,.06); margin:18px 0 8px; background:#fff;
+  }
+  .mapbox iframe{display:block; width:100%; height:300px; border:0}
+  .mapbox .caption{
+    padding:8px 12px; font-size:.8rem; color:var(--muted); background:#fff;
+    border-top:1px solid var(--line);
+  }
+
+  h2.section{
+    font-size:1.25rem; color:var(--forest-dark); margin:34px 0 6px;
+    border-left:5px solid var(--moss); padding-left:12px;
+  }
+  .section-sub{color:var(--muted); font-size:.9rem; margin:0 0 14px; padding-left:17px}
+
+  /* Day cards */
+  .day{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    margin:16px 0; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.04);
+  }
+  .day-head{
+    padding:14px 18px; color:#fff; display:flex; align-items:center; gap:12px;
+    background:linear-gradient(120deg,var(--forest),var(--moss));
+  }
+  .day-head.sea{background:linear-gradient(120deg,var(--sea),#57b0bf)}
+  .day-head .date{font-size:1.15rem; font-weight:800}
+  .day-head .tag{
+    margin-left:auto; background:rgba(255,255,255,.2); border-radius:999px;
+    padding:4px 12px; font-size:.8rem; font-weight:600;
+  }
+  .day-body{padding:6px 0}
+
+  .slot{
+    display:flex; gap:14px; padding:14px 18px; border-top:1px solid var(--line);
+  }
+  .slot:first-child{border-top:0}
+  .slot .time{
+    flex:0 0 74px; font-weight:800; color:var(--sea); font-size:.9rem;
+    padding-top:1px; font-variant-numeric:tabular-nums;
+  }
+  .slot .content{flex:1 1 auto; min-width:0}
+  .slot .title{font-weight:700; font-size:1.02rem; margin-bottom:2px}
+  .slot .meta{font-size:.85rem; color:var(--muted); margin:2px 0}
+  .slot .links{margin-top:5px; display:flex; gap:8px; flex-wrap:wrap}
+  .lk{
+    display:inline-flex; align-items:center; gap:4px; font-size:.78rem;
+    background:var(--chip); border:1px solid var(--line); border-radius:8px;
+    padding:3px 9px; color:var(--forest-dark);
+  }
+  .lk.map{background:var(--sea-light); border-color:#cfe6ea; color:var(--sea)}
+  .lk:hover{text-decoration:none; filter:brightness(.97)}
+
+  .opt{margin-top:6px; font-size:.86rem}
+  .opt .p1{color:var(--forest-dark); font-weight:700}
+  .opt .p2{color:var(--muted)}
+
+  .say{
+    margin-top:8px; background:#f6f4ea; border-left:3px solid var(--gold);
+    padding:8px 12px; border-radius:0 8px 8px 0; font-size:.85rem; color:#5b5230;
+  }
+  .say b{color:var(--gold)}
+
+  .warn{
+    margin-top:6px; font-size:.82rem; color:var(--warn); background:var(--warn-bg);
+    border:1px solid #f0d5c6; border-radius:8px; padding:6px 10px;
+  }
+  .opt-block{
+    margin-top:8px; background:#eef4f5; border:1px dashed #bcd7dc; border-radius:10px;
+    padding:8px 12px; font-size:.85rem;
+  }
+  .opt-block b{color:var(--sea)}
+
+  /* Meal table */
+  table.meals{width:100%; border-collapse:collapse; background:#fff; font-size:.86rem;
+    border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  table.meals th,table.meals td{padding:9px 11px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+  table.meals thead th{background:var(--forest-dark); color:#fff; font-weight:600}
+  table.meals tbody tr:nth-child(even){background:#faf9f4}
+  table.meals .day-col{font-weight:700; color:var(--forest-dark); white-space:nowrap}
+  table.meals .meal-col{color:var(--sea); font-weight:600; white-space:nowrap}
+
+  /* Info boxes */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px}
+  .infobox{
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+    box-shadow:0 2px 6px rgba(0,0,0,.04);
+  }
+  .infobox h3{margin:0 0 4px; font-size:1.05rem; color:var(--forest-dark); display:flex; align-items:center; gap:8px}
+  .infobox .sub{color:var(--muted); font-size:.82rem; margin:0 0 10px}
+  .infobox ul{margin:6px 0 0; padding-left:18px}
+  .infobox li{margin:5px 0; font-size:.87rem}
+  .price{color:var(--warn); font-weight:700}
+  .rank{display:inline-block; background:var(--forest); color:#fff; border-radius:6px;
+    font-size:.72rem; padding:1px 7px; margin-right:5px; font-weight:700}
+
+  /* checklist */
+  .check-cols{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:6px}
+  .check{background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .check h4{margin:0 0 8px; font-size:.95rem; color:var(--forest-dark)}
+  .check label{display:flex; gap:8px; align-items:flex-start; font-size:.85rem; margin:6px 0; cursor:pointer}
+  .check input{margin-top:3px}
+
+  footer{text-align:center; color:var(--muted); font-size:.8rem; padding:26px 16px 10px}
+  .disclaimer{font-size:.76rem; color:var(--muted); background:#fff; border:1px solid var(--line);
+    border-radius:12px; padding:12px 16px; margin-top:20px; line-height:1.7}
+
+  @media (max-width:640px){
+    .grid,.check-cols{grid-template-columns:1fr}
+    .slot .time{flex-basis:60px; font-size:.82rem}
+    header.hero h1{font-size:1.5rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>🌲 야쿠시마 가족여행 일정표 🐢</h1>
+  <div class="dates">2026년 7월 1일(수) → 7월 5일(일)</div>
+  <div class="members">
+    <span class="member">🧑 <b>정원님</b> <small>7/1–7/4 출발</small></span>
+    <span class="member">👩 <b>아내</b> <small>7/1–7/5</small></span>
+    <span class="member">🧒 <b>래원이</b> <small>2012년생 · 중학생</small></span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="notice-bar">
+    <span class="badge">🚗 렌터카 이동</span>
+    <span class="badge">💴 현금 준비 (우미가메·온천)</span>
+    <span class="badge">🌧️ 우비 필수 · 날씨 변덕</span>
+    <span class="badge">📞 식당·투어 방문 전 전화확인</span>
+    <span class="badge">🏊 수영복 지참 → 해수욕 메인</span>
+  </div>
+
+  <div class="mapbox">
+    <iframe loading="lazy" allowfullscreen
+      src="https://maps.google.com/maps?q=%E5%B1%8B%E4%B9%85%E5%B3%B6&t=&z=11&ie=UTF8&iwloc=&output=embed"></iframe>
+    <div class="caption">🗺️ 야쿠시마 전체 지도 · 아래 각 일정의 <b>지도</b> 버튼을 누르면 해당 장소가 구글맵에서 열립니다.</div>
+  </div>
+
+  <!-- ================= 7/1 ================= -->
+  <h2 class="section">📅 날짜별 일정</h2>
+  <p class="section-sub">시간은 여유를 둔 기준입니다. 조수·트레킹 종료·식당 영업은 당일 변동될 수 있어요.</p>
+
+  <div class="day">
+    <div class="day-head">
+      <span class="date">7/1 (수)</span>
+      <span>도착 · 장보기 · 우미가메 1회차</span>
+      <span class="tag">👨‍👩‍👦 전원</span>
+    </div>
+    <div class="day-body">
+
+      <div class="slot">
+        <div class="time">15:00</div>
+        <div class="content">
+          <div class="title">야쿠시마 도착 → 렌터카 픽업</div>
+          <div class="meta">공항/항구 도착 후 바로 렌터카 수령</div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E5%B1%8B%E4%B9%85%E5%B3%B6%E7%A9%BA%E6%B8%AF">📍 지도</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">15:30</div>
+        <div class="content">
+          <div class="title">🛒 Aコープ 宮之浦店 — 장보기</div>
+          <div class="meta">물 · 내일 아침(빵·바나나·요거트) · 트레킹 간식 · 우비 · 벌레약을 한 번에</div>
+          <div class="meta">영업 9:00–19:30 (4~10월) · 주소 宮之浦2377-1</div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=A%E3%82%B3%E3%83%BC%E3%83%97%E5%AE%AE%E4%B9%8B%E6%B5%A6%E5%BA%97">📍 지도</a>
+            <a class="lk" target="_blank" href="https://acoop-ks.co.jp/shop/post_6">🔗 공식</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">16:30</div>
+        <div class="content">
+          <div class="title">🏠 숙소 체크인 / 휴식</div>
+          <div class="meta">첫날은 무리하지 말고 一湊·宮之浦 북부에서만 이동</div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">17:30</div>
+        <div class="content">
+          <div class="title">🍽️ 이른 저녁</div>
+          <div class="opt"><span class="p1"><span class="rank">1순위</span>若大将</span> — 宮之浦79 · 18:00–23:00 · 일요일 휴무 · 초밥/지魚/정식</div>
+          <div class="opt"><span class="p2"><span class="rank" style="background:#98a29a">대안</span>お食事処 潮騒 — 목요일 휴무, 밤영업 변동 → 전화확인</span></div>
+          <div class="warn">⚠️ 20:00 우미가메 접수 → <b>18:00 입장, 19:10 퇴장</b> 플랜으로 짧게.</div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E8%8B%A5%E5%A4%A7%E5%B0%86%20%E5%B1%8B%E4%B9%85%E5%B3%B6%E5%AE%AE%E4%B9%8B%E6%B5%A6">📍 若大将</a>
+            <a class="lk" target="_blank" href="https://yakukan.jp/spot/6916.html">🔗 若大将</a>
+            <a class="lk" target="_blank" href="https://tabelog.com/kagoshima/A4605/A460501/46000290/">🔗 潮騒</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">19:15</div>
+        <div class="content">
+          <div class="title">🚗 永田いなか浜으로 이동</div>
+          <div class="meta">렌터카 이용 권장 · 북서쪽 나가타 방면</div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E6%B0%B8%E7%94%B0%E3%81%84%E3%81%AA%E3%81%8B%E6%B5%9C">📍 지도</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">20:00</div>
+        <div class="content">
+          <div class="title">🐢 우미가메 관찰회 1회차 <span style="font-weight:400;color:var(--muted);font-size:.85rem">(~23:00)</span></div>
+          <div class="meta">접수 20:00–20:30 → 레크처 → 해변 이동 · 관찰 21:00–23:00 · <b>현금 결제</b></div>
+          <div class="meta">※ 관찰은 보장되지 않음 (자연 관찰)</div>
+          <div class="say">💬 <b>래원이에게</b> — "거북이를 보는 것"보다 <b>왜 밤에 해변으로 올라오는지, 빛과 소리가 왜 위험한지, 사람이 자연을 볼 때 어디까지 조심해야 하는지</b>를 이야기해주기. 기다리는 법을 배우는 시간.</div>
+          <div class="links">
+            <a class="lk" target="_blank" href="https://umigame-yakushima.com/english/">🔗 관찰회 공식</a>
+            <a class="lk" target="_blank" href="https://www.env.go.jp/park/yakushima/ywhcc/np/kansatu.html">🔗 환경성 안내</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= 7/2 ================= -->
+  <div class="day">
+    <div class="day-head">
+      <span class="date">7/2 (목)</span>
+      <span>시라타니운스이쿄 트레킹 · 회복 · 우미가메 2회차</span>
+      <span class="tag">🌲 산 / 남쪽·바다 금지</span>
+    </div>
+    <div class="day-body">
+
+      <div class="slot">
+        <div class="time">06:30</div>
+        <div class="content">
+          <div class="title">☀️ 기상 / 간단 아침</div>
+          <div class="meta">전날 Aコープ 세트 (빵·바나나·요거트·물·초콜릿). 트레킹 날 아침은 식당 예약 X</div>
+          <div class="warn">🎒 준비물: 긴바지·긴팔, 등산화/운동화, 상하 분리형 우비, 비상간식, 물, 수건</div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">07:45</div>
+        <div class="content">
+          <div class="title">🥾 시라타니운스이쿄 반일 트레킹 <span style="font-weight:400;color:var(--muted);font-size:.85rem">(VELTRA 예약)</span></div>
+          <div class="meta">픽업 07:30–08:40 · 09:00 白谷雲水峡 입구 도착 → Moss-Covered Forest</div>
+          <div class="say">💬 <b>래원이에게</b> — "야쿠시마는 비가 정말 많이 오는 섬이야. 비가 바위를 깎고, 그 물이 숲을 만들고, 습기 위에 이끼가 자라서 이런 풍경이 된 거야. 이 숲은 나무만의 숲이 아니라 <b>물·돌·시간이 같이 만든 숲</b>이야."</div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E8%B0%B7%E9%9B%B2%E6%B0%B4%E5%B3%A1">📍 지도</a>
+            <a class="lk" target="_blank" href="https://www.veltra.com/en/asia/japan/yakushima/a/196520">🔗 VELTRA 예약</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">12:00<br>~13:30</div>
+        <div class="content">
+          <div class="title">🏁 트레킹 종료 / 드롭오프</div>
+          <div class="meta">종료는 12시 전후일 수도 있지만 일정상 <b>13:30까지 비워두기</b> (교통·예약 상황에 따라 변동)</div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">13:30</div>
+        <div class="content">
+          <div class="title">🍜 점심 (트레킹 직후, 가볍게)</div>
+          <div class="opt"><span class="p1"><span class="rank">1순위</span>Restaurant&cafe 屋久島</span> — 屋久島観光센터 2F · 10:30–15:30 · 화요일 휴무 · 평균 1,200엔 · 飛魚ラーメン/漬け丼</div>
+          <div class="opt"><span class="p2"><span class="rank" style="background:#98a29a">대안</span>屋久島ふるさと市場 島の恵み館 — 10:00–15:00 (LO 14:30) · 무휴 (늦어지면 이쪽)</span></div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E5%B1%8B%E4%B9%85%E5%B3%B6%E8%A6%B3%E5%85%89%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC">📍 지도</a>
+            <a class="lk" target="_blank" href="https://yakukan.jp/spot/8508.html">🔗 屋久島</a>
+            <a class="lk" target="_blank" href="https://yakukan.jp/spot/7021.html">🔗 ふるさと市場</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">15:00<br>~16:30</div>
+        <div class="content">
+          <div class="title">🏛️ 屋久島環境文化村センター</div>
+          <div class="meta">오전에 본 숲을 "왜 이런 섬이 되었나"로 연결 · 비 와도 OK</div>
+          <div class="meta">9:00–17:00 (입장 16:30까지) · 대인 <span class="price">530엔</span> / 소·중학생 270엔 · 宮之浦港 근처</div>
+          <div class="say">💬 <b>래원이에게</b> — 오전에 걸은 숲의 지형·생태를 실내 전시로 정리. 단순 관광보다 훨씬 오래 남아요.</div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E5%B1%8B%E4%B9%85%E5%B3%B6%E7%92%B0%E5%A2%83%E6%96%87%E5%8C%96%E6%9D%91%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC">📍 지도</a>
+            <a class="lk" target="_blank" href="https://yakukan.jp/spot/6994.html">🔗 공식</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">16:45</div>
+        <div class="content">
+          <div class="title">♨️ (선택) 楠川温泉 — 짧게</div>
+          <div class="meta">북부 동선이라 부담 적은 작은 로컬 공동탕 · 9:00–20:00 · 대인 300엔 · 매월 10·20·30일 휴무</div>
+          <div class="warn">피곤하면 <b>과감히 생략</b>하고 숙소 샤워/낮잠. 수건·비누·샴푸 지참.</div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E6%A5%A0%E5%B7%9D%E6%B8%A9%E6%B3%89%20%E5%B1%8B%E4%B9%85%E5%B3%B6">📍 지도</a>
+            <a class="lk" target="_blank" href="https://yakukan.jp/spot/7011.html">🔗 공식</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">18:00</div>
+        <div class="content">
+          <div class="title">🍽️ 이른 저녁 (컨디션 우선)</div>
+          <div class="opt"><span class="p1"><span class="rank">1순위</span>レストラン PANORAMA</span> — 宮之浦60-1 · 18:00–23:00 · 수요일 휴무 · 평균 3,500엔 · トビカツ/屋久島牛/鹿肉水餃子</div>
+          <div class="opt"><span class="p2"><span class="rank" style="background:#98a29a">대안</span>Aコープ 도시락 · 간단식 (예약 안 되면 컨디션 우선)</span></div>
+          <div class="warn">⚠️ 우미가메 있는 날 → PANORAMA도 <b>18:00 예약, 19:10 퇴장</b>만 가능.</div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%20PANORAMA%20%E5%B1%8B%E4%B9%85%E5%B3%B6">📍 지도</a>
+            <a class="lk" target="_blank" href="https://yakukan.jp/spot/6915.html">🔗 공식</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">20:00</div>
+        <div class="content">
+          <div class="title">🐢 우미가메 관찰회 2회차 <span style="font-weight:400;color:var(--muted);font-size:.85rem">(~23:00)</span></div>
+          <div class="say">💬 <b>래원이에게</b> — "어제와 다른 점 찾기". 파도·모래 온도·바람·달빛·사람들의 행동을 어제와 비교하면 관찰력이 생겨요.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= 7/3 ================= -->
+  <div class="day">
+    <div class="day-head sea">
+      <span class="date">7/3 (금)</span>
+      <span>🏖️ 해수욕 · 스노클링 메인데이 (정원님 마지막 풀데이)</span>
+      <span class="tag">🌊 바다</span>
+    </div>
+    <div class="day-body">
+
+      <div class="slot">
+        <div class="time">08:00</div>
+        <div class="content">
+          <div class="title">☕ 아침</div>
+          <div class="opt"><span class="p1"><span class="rank">1순위</span>Kitchen HUB Dining</span> — 宮之浦 카페&이탈리안 · Cafe/Lunch 8:00–17:00 · 커피와 가벼운 식사</div>
+          <div class="opt"><span class="p2"><span class="rank" style="background:#98a29a">대안</span>전날 Aコープ 빵·과일·음료</span></div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kitchen%20HUB%20Dining%20%E5%B1%8B%E4%B9%85%E5%B3%B6">📍 지도</a>
+            <a class="lk" target="_blank" href="https://yakukan.jp/spot/6861.html">🔗 공식</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">09:00<br>~11:30</div>
+        <div class="content">
+          <div class="title">🤿 一湊海水浴場 (Isso Beach) — 스노클링</div>
+          <div class="meta">야쿠시마에서 가장 넓은 해수욕장 · 천연 만 안쪽이라 파도 잔잔 · 산호·색색의 물고기 · 화장실/탈의실/샤워 有</div>
+          <div class="opt"><span class="p1"><span class="rank">1순위</span>스노클링 투어 예약</span> (장비 포함, 아래 정보박스 참고)</div>
+          <div class="opt"><span class="p2"><span class="rank" style="background:#98a29a">대안</span>얕은 물 해수욕 + 물고기 관찰</span></div>
+          <div class="warn">⚠️ 해수욕장 <b>정식 개장은 7/14~8/31</b>. 7/1 기준 라이프가드·매점 등 시즌 시설 제한적일 수 있음 → 깊이 들어가지 말고, 스노클링은 가능하면 <b>가이드 투어</b>로.</div>
+          <div class="say">💬 <b>래원이에게</b> — "왜 이 만은 파도가 잔잔할까?" 지형이 파도를 막아주는 이야기. 물속에서 직접 보는 물고기·거북이는 오래 기억에 남아요.</div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E6%B9%8A%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4">📍 지도</a>
+            <a class="lk" target="_blank" href="https://yakukan.jp/spot/7017.html">🔗 해수욕장</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">12:00</div>
+        <div class="content">
+          <div class="title">🍚 점심</div>
+          <div class="opt"><span class="p1"><span class="rank">1순위</span>Restaurant&cafe 屋久島</span> — 자리 넓고 메뉴 폭넓음</div>
+          <div class="opt"><span class="p2"><span class="rank" style="background:#98a29a">대안</span>Kitchen HUB Dining</span></div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E5%B1%8B%E4%B9%85%E5%B3%B6%E8%A6%B3%E5%85%89%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC">📍 지도</a>
+            <a class="lk" target="_blank" href="https://yakukan.jp/spot/8508.html">🔗 공식</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">14:00<br>~16:00</div>
+        <div class="content">
+          <div class="title">🌊 바다 한 번 더 / 또는 휴식</div>
+          <div class="meta">래원이가 좋아하면 一湊에서 계속, 체력 떨어지면 숙소 복귀 샤워/휴식</div>
+          <div class="opt-block">♨️ <b>온천 옵션</b> — 온천을 넣고 싶으면 <b>縄文の宿 まんてん</b> (공항 근처 · 日帰り 15:00–22:00 · 타월 세트 포함 · 시설형이라 사춘기 이슈 최소). 수영복 챙겨왔으면 바다로 충분해서 생략 가능.</div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E7%B8%84%E6%96%87%E3%81%AE%E5%AE%BF%20%E3%81%BE%E3%82%93%E3%81%A6%E3%82%93">📍 まんてん</a>
+            <a class="lk" target="_blank" href="https://www.arm-manten.co.jp/onsen/">🔗 まんてん</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">18:30</div>
+        <div class="content">
+          <div class="title">🍷 마지막 가족 저녁 (정원님)</div>
+          <div class="opt"><span class="p1"><span class="rank">1순위</span>レストラン PANORAMA</span> — 로컬 재료를 세련되게 · 평균 3,500엔 · 예약 추천</div>
+          <div class="opt"><span class="p2"><span class="rank" style="background:#98a29a">대안</span>若大将 — 좀 더 로컬·편한 분위기, 가족 모두 먹기 좋음</span></div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%20PANORAMA%20%E5%B1%8B%E4%B9%85%E5%B3%B6">📍 PANORAMA</a>
+            <a class="lk" target="_blank" href="https://yakukan.jp/spot/6915.html">🔗 PANORAMA</a>
+            <a class="lk" target="_blank" href="https://yakukan.jp/spot/6916.html">🔗 若大将</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= 7/4 ================= -->
+  <div class="day">
+    <div class="day-head sea">
+      <span class="date">7/4 (토)</span>
+      <span>정원님 출발 · 아내+래원이 자연·바다 심화</span>
+      <span class="tag">👋 분리</span>
+    </div>
+    <div class="day-body">
+
+      <div class="slot">
+        <div class="time">오전</div>
+        <div class="content">
+          <div class="title">🧑 정원님 — 체크아웃 / 공항·항구 이동</div>
+          <div class="meta">시간 있으면 Kitchen HUB Dining 커피, 또는 丸高水産에서 사바부시·一夜干し 기념품 (8:30–18:00, 일요일 휴무). 빠듯하면 전날 Aコープ 이동식.</div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E5%B1%8B%E4%B9%85%E5%B3%B6%E7%A9%BA%E6%B8%AF">📍 공항</a>
+            <a class="lk" target="_blank" href="https://yakukan.jp/spot/7032.html">🔗 丸高水産</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">오전</div>
+        <div class="content">
+          <div class="title">👩🧒 아내+래원이 — 一湊海水浴場 한 번 더</div>
+          <div class="meta">날씨 좋으면 바다, 비 오면 屋久島環境文化村セン터·카페로 대체 (긴 산행보다 안전·만족도↑)</div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E6%B9%8A%E6%B5%B7%E6%B0%B4%E6%B5%B4%E5%A0%B4">📍 지도</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">점심</div>
+        <div class="content">
+          <div class="title">🍱 점심</div>
+          <div class="opt"><span class="p1"><span class="rank">1순위</span>定食・ぱすた かたぎりさん</span> — 安房540-62 · 토요일은 점심만 영업 · 정식 980엔~ · 飛び魚ひつまぶし · 키즈스페이스 有</div>
+          <div class="opt"><span class="p2"><span class="rank" style="background:#98a29a">대안</span>Restaurant&cafe 屋久島 (宮之浦 쪽에 머물면)</span></div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%81%9F%E3%81%8E%E3%82%8A%E3%81%95%E3%82%93%20%E5%AE%89%E6%88%BF">📍 かたぎりさん</a>
+            <a class="lk" target="_blank" href="https://yakukan.jp/spot/6851.html">🔗 공식</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">오후</div>
+        <div class="content">
+          <div class="title">🌲 ヤクスギランド 30/50분 코스 · 또는 大川の滝</div>
+          <div class="meta">둘만이면 짧은 코스가 안전 (30·50·80·150·210분 선택) · 체력 남으면 88m 大川の滝</div>
+          <div class="say">💬 <b>래원이에게</b> — "왜 어떤 나무는 빨리 크고 빨리 죽는데, 야쿠스기는 천천히 자라고 오래 살까?" 정답은 나이가 아니라 <b>비·바람·척박한 토양·느린 생장 속도</b>가 함께 만든 생명 전략.</div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%83%A4%E3%82%AF%E3%82%B9%E3%82%AE%E3%83%A9%E3%83%B3%E3%83%89">📍 ヤクスギランド</a>
+            <a class="lk" target="_blank" href="https://www.kagoshima-kankou.com/guide/51260">🔗 ヤクスギランド</a>
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%B7%9D%E3%81%AE%E6%BB%9D">📍 大川の滝</a>
+            <a class="lk" target="_blank" href="https://www.kagoshima-kankou.com/guide/10704">🔗 大川の滝</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <div class="time">저녁</div>
+        <div class="content">
+          <div class="title">🍽️ 저녁 (가볍게, 다음날 출발 준비)</div>
+          <div class="opt"><span class="p1"><span class="rank">1순위</span>寿し いその香り</span> — 安房788-150 · 18:00–22:00 · 화요일 휴무 · 지魚/飛魚唐揚げ</div>
+          <div class="opt"><span class="p2"><span class="rank" style="background:#98a29a">대안</span>PANORAMA (宮之浦로 돌아왔다면 · 예약 추천)</span></div>
+          <div class="links">
+            <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E5%AF%BF%E3%81%97%20%E3%81%84%E3%81%9D%E3%81%AE%E9%A6%99%E3%82%8A%20%E5%AE%89%E6%88%BF">📍 いその香り</a>
+            <a class="lk" target="_blank" href="https://yakukan.jp/spot/6920.html">🔗 공식</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= 7/5 ================= -->
+  <div class="day">
+    <div class="day-head sea">
+      <span class="date">7/5 (일)</span>
+      <span>아내+래원이 출발</span>
+      <span class="tag">✈️ 귀가</span>
+    </div>
+    <div class="day-body">
+      <div class="slot">
+        <div class="time">아침</div>
+        <div class="content">
+          <div class="title">🌅 아침 해변 산책 → 체크아웃 → 공항/항구</div>
+          <div class="meta">마지막으로 해변에서 돌·조개껍데기 하나를 골라 "이번 여행의 표본"처럼 <b>사진</b>으로 남기기 (자연 보호상 실물 채취는 최소화)</div>
+          <div class="opt"><span class="p1"><span class="rank">1순위</span>Kitchen HUB Dining</span> (배·비행 시간 여유 있으면)</div>
+          <div class="opt"><span class="p2"><span class="rank" style="background:#98a29a">대안</span>전날 Aコープ 보급식 (일요일 아침은 문 여는 식당 제한적)</span></div>
+          <div class="warn">⚠️ 일요일은 일부 가게 휴무 → <b>기념품·간식은 전날 미리</b> 구매.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 식사 지정표 ================= -->
+  <h2 class="section">🍽️ 한눈에 보는 식사 지정표</h2>
+  <p class="section-sub">끼니마다 1순위 + 대안. 어획·휴무로 변동될 수 있어 방문 전 전화확인 권장.</p>
+  <table class="meals">
+    <thead>
+      <tr><th>날짜</th><th>끼니</th><th>1순위</th><th>대안</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="day-col">7/1 수</td><td class="meal-col">저녁</td><td>若大将</td><td>潮騒 <small>(전화확인)</small></td></tr>
+      <tr><td class="day-col">7/2 목</td><td class="meal-col">아침</td><td>Aコープ 보급식</td><td>숙소 간단식</td></tr>
+      <tr><td class="day-col">7/2 목</td><td class="meal-col">점심</td><td>Restaurant&cafe 屋久島</td><td>屋久島ふるさと市場</td></tr>
+      <tr><td class="day-col">7/2 목</td><td class="meal-col">저녁</td><td>PANORAMA <small>(18:00예약)</small></td><td>Aコープ 간단식</td></tr>
+      <tr><td class="day-col">7/3 금</td><td class="meal-col">아침</td><td>Kitchen HUB Dining</td><td>Aコープ 보급식</td></tr>
+      <tr><td class="day-col">7/3 금</td><td class="meal-col">점심</td><td>Restaurant&cafe 屋久島</td><td>Kitchen HUB Dining</td></tr>
+      <tr><td class="day-col">7/3 금</td><td class="meal-col">저녁</td><td>PANORAMA</td><td>若大将</td></tr>
+      <tr><td class="day-col">7/4 토</td><td class="meal-col">점심</td><td>かたぎりさん <small>(토요일 점심만)</small></td><td>Restaurant&cafe 屋久島</td></tr>
+      <tr><td class="day-col">7/4 토</td><td class="meal-col">저녁</td><td>いその香り</td><td>PANORAMA</td></tr>
+      <tr><td class="day-col">7/5 일</td><td class="meal-col">아침</td><td>Kitchen HUB Dining</td><td>Aコープ 보급식</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ================= 테마 정보 박스 ================= -->
+  <h2 class="section">📌 테마별 정보</h2>
+  <div class="grid">
+
+    <div class="infobox">
+      <h3>🏖️ 해수욕 · 스노클링</h3>
+      <p class="sub">一湊海水浴場 (Isso Beach) 중심 · 수영복 지참</p>
+      <ul>
+        <li><b>야쿠시마 자연안내</b> — 우미가메와 함께 헤엄치는 투어 · 一湊 주차장 집합 · 약 2.5시간 · 5~69세 · <span class="price">5,000엔~</span> · <a target="_blank" href="https://yakushima-nature.jp/tours/snorkeling/">링크</a></li>
+        <li><b>VELTRA 반일 투어</b> — <span class="price">6,000엔</span> · 장비+수중카메라 무료 · 사진 제공 · 宮之浦~安房 송영 · 전날 16시까지 신청 · <a target="_blank" href="https://www.veltra.com/jp/japan/yakushima/a/16733">링크</a></li>
+        <li><b>YES Yakushima</b> — 반일 3시간 · <span class="price">9,500엔</span> · 장비/사진/영상/보험 · 수영복·타월 별도 · <a target="_blank" href="https://yesyakushima.com/event-item/snorkelling/">링크</a></li>
+      </ul>
+      <div class="warn" style="margin-top:10px">개장 7/14~8/31 → 시즌 전은 얕게, 가이드 투어 권장.</div>
+    </div>
+
+    <div class="infobox">
+      <h3>♨️ 온천 옵션 <small style="font-weight:400;color:var(--muted)">(혼욕 제외)</small></h3>
+      <p class="sub">남녀 구분 확실한 시설형/공동탕만. 래원이 사춘기 고려.</p>
+      <ul>
+        <li><span class="rank">1순위</span><b>縄文の宿 まんてん</b> — 공항 근처 · 15:00–22:00 · <span class="price">대인 1,800 / 소학생 1,200 / 유아 700엔</span> · 타월 세트 포함 · <a target="_blank" href="https://www.arm-manten.co.jp/onsen/">링크</a></li>
+        <li><span class="rank" style="background:#98a29a">2순위</span><b>尾之間温泉</b> — 로컬 공동탕 · 7:00–21:00 · 300/150엔 · 월요일 휴무 · 뜨겁고 어메니티 無 · <a target="_blank" href="https://yakukan.jp/spot/7013.html">링크</a></li>
+        <li><span class="rank" style="background:#98a29a">3순위</span><b>楠川温泉</b> — 북부 동선 · 9:00–20:00 · 300/150엔 · 10·20·30일 휴무 · 수건/비누 지참 · <a target="_blank" href="https://yakukan.jp/spot/7011.html">링크</a></li>
+      </ul>
+    </div>
+
+    <div class="infobox">
+      <h3>🎣 낚시 <small style="font-weight:400;color:var(--muted)">(옵션 · 렌탈 성공 시)</small></h3>
+      <p class="sub">장비 없음 → "필수" 아닌 선택. 7/3 오전 가능.</p>
+      <ul>
+        <li><b>つり具の岩川</b> — 宮之浦203-7 · ☎ <a href="tel:0997-42-0747">0997-42-0747</a></li>
+        <li>방파제 사비키 렌탈 세트 <span class="price">2,500엔</span> (밑밥 2~3시간분·쿨러 포함) · 8:00–18:00 대여 · 방파제 도보 10~15분</li>
+        <li>문의 예: "今日、堤防サビキ釣り用のレンタルセットは借りられますか？中学生の子どもと一緒です。"</li>
+        <li>안 되면 → 항구·해변 생물 관찰로 전환. 잡으면 사진 찍고 방생.</li>
+      </ul>
+      <div class="links" style="margin-top:6px">
+        <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%81%A4%E3%82%8A%E5%85%B7%E3%81%AE%E5%B2%A9%E5%B7%9D">📍 지도</a>
+        <a class="lk" target="_blank" href="https://www.tsurigunoiwakawa.com/">🔗 공식</a>
+      </div>
+    </div>
+
+    <div class="infobox">
+      <h3>🐢 우미가메 관찰회</h3>
+      <p class="sub">永田いなか浜 · 7/1 · 7/2 두 차례</p>
+      <ul>
+        <li>접수 20:00–20:30 → 레크처 → 해변 이동 · 관찰 21:00–23:00</li>
+        <li><b>현금 결제</b> · 렌터카 이용 권장 · 관찰 보장 X</li>
+        <li>산란기 보호 — 빛(플래시)·소음 절대 금지</li>
+      </ul>
+      <div class="links" style="margin-top:6px">
+        <a class="lk map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E6%B0%B8%E7%94%B0%E3%81%84%E3%81%AA%E3%81%8B%E6%B5%9C">📍 지도</a>
+        <a class="lk" target="_blank" href="https://umigame-yakushima.com/english/">🔗 공식</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= 준비물 ================= -->
+  <h2 class="section">🎒 준비물 체크리스트</h2>
+  <p class="section-sub">체크박스는 눌러서 표시할 수 있어요 (저장은 안 됩니다).</p>
+  <div class="check-cols">
+    <div class="check">
+      <h4>공통</h4>
+      <label><input type="checkbox">상하 분리형 우비 · 접이 우산</label>
+      <label><input type="checkbox">현금 (온천·우미가메·투어)</label>
+      <label><input type="checkbox">벌레약 · 자외선차단제</label>
+      <label><input type="checkbox">등산화/운동화 · 방수 샌들</label>
+      <label><input type="checkbox">큰 타월 · 여벌 옷</label>
+      <label><input type="checkbox">물 · 비상 간식(초콜릿)</label>
+    </div>
+    <div class="check">
+      <h4>바다 / 해수욕</h4>
+      <label><input type="checkbox">수영복 (전원)</label>
+      <label><input type="checkbox">래시가드 · 아쿠아슈즈</label>
+      <label><input type="checkbox">비치타월 · 방수백</label>
+      <label><input type="checkbox">(투어 미포함시) 스노클 장비</label>
+      <label><input type="checkbox">물놀이 후 갈아입을 옷</label>
+    </div>
+    <div class="check">
+      <h4>래원이 자연관찰</h4>
+      <label><input type="checkbox">작은 투명 채집통</label>
+      <label><input type="checkbox">루페(돋보기)</label>
+      <label><input type="checkbox">헤드랜턴 (우미가메 시 소등)</label>
+      <label><input type="checkbox">얇은 장갑</label>
+      <label><input type="checkbox">방수 샌들</label>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    ℹ️ <b>이 일정표에 대하여</b> — 세르(AI)와의 대화 기록을 바탕으로, 최종 결정(혼욕 온천 제외 · 낚시는 옵션 · 7/3~7/4 해수욕·스노클링 메인)을 반영해 정리했습니다.
+    영업시간·휴무·요금·조수·투어 가능 여부는 <b>대화 시점(2026-07-01) 기준</b>이며 실제와 다를 수 있으니, 방문·예약 전 각 공식 링크와 전화로 다시 확인해 주세요.
+    특히 ⚠️ 표시(潮騒 밤영업, 해수욕장 개장 7/14~, 우미가메 현금, 트레킹 종료 시각, 온천 휴무일)는 꼭 재확인하시길 권합니다.
+  </div>
+
+  <footer>
+    🌲 야쿠시마 가족여행 · 2026.07.01–07.05 · 즐거운 여행 되세요! 🐢
+  </footer>
+
+</div>
+</body>
+</html>
